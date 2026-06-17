@@ -8,6 +8,7 @@ import { initServices } from "./service";
 const yoga = createYoga({
   schema: createSchema({ typeDefs, resolvers }),
   context: () => {
+    console.log("STARTING NEW REQUEST!");
     return { db, services: initServices(db) };
   },
 });

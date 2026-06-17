@@ -101,8 +101,8 @@ export interface Services {
 export function initServices(db: DB): Services {
   const userRepository = new UserRepository(db);
   const _userService = new UserService(userRepository);
-  const userServiceWithDataloader = new UserServiceWithDataloader(userRepository);
+  const _userServiceWithDataloader = new UserServiceWithDataloader(userRepository);
   return {
-    userService: userServiceWithDataloader,
+    userService: _userServiceWithDataloader,
   };
 }
