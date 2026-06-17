@@ -51,7 +51,7 @@ class UserService implements IUserService {
   }
 }
 
-class _UserServiceWithDataloader implements IUserService {
+class UserServiceWithDataloader implements IUserService {
   private readonly userRepository: IUserRepository;
   private readonly dataloader: Dataloader<string, UserModel>;
   constructor(userRepository: IUserRepository) {
@@ -100,9 +100,9 @@ export interface Services {
 
 export function initServices(db: DB): Services {
   const userRepository = new UserRepository(db);
-  const userService = new UserService(userRepository);
-  const _userServiceWithDataloader = new _UserServiceWithDataloader(userRepository);
+  const _userService = new UserService(userRepository);
+  const userServiceWithDataloader = new UserServiceWithDataloader(userRepository);
   return {
-    userService: userService,
+    userService: userServiceWithDataloader,
   };
 }

@@ -4,6 +4,7 @@ type Mutation
 type User {
   id: ID!
   name: String!
+  friendCount: Int!
   friends: [User!]!
 }
 
