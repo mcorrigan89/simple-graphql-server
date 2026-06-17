@@ -1,0 +1,18 @@
+type Query
+type Mutation
+
+type User {
+  id: ID!
+  name: String!
+  friends: [User!]!
+}
+
+extend type Query {
+  user(id: ID!): User
+  users: [User!]!
+}
+
+extend type Mutation {
+  createUser(name: String!): User!
+  createFriendship(userId: ID!, friendId: ID!): User!
+}
